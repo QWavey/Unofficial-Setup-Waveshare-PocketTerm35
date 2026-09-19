@@ -178,7 +178,7 @@ sudo nmcli connection modify eth0 connection.autoconnect-priority 10
 
 
 
-ON GNOME TO ENABLE MULTITOUCH:
+# TO ENABLE MULTITOUCH (TESTED ON GNOME, NOT SURE IF IT WORKS IN KDE)
 
 Write in a cmd:
 ```
