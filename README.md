@@ -1,7 +1,7 @@
 # Setup-Waveshare-PocketTerm35
 
 
-Link to GUIDE: https://docs.waveshare.com/PocketTerm35/Software-Guide
+## Link to GUIDE: https://docs.waveshare.com/PocketTerm35/Software-Guide
 
 
 After flashing the configs to the SD card from the RPI Imager, you need to open the config.txt file in the root directory of the TF card and add the following lines at the end of config.txt.
@@ -16,7 +16,7 @@ After flashing the configs to the SD card from the RPI Imager, you need to open 
 
 Then you need to:
 
-Download the .dtbo File: https://files.waveshare.com/wiki/common/3.5HDMI_E_DTBO.zip
+## Download the .dtbo File: https://files.waveshare.com/wiki/common/3.5HDMI_E_DTBO.zip
 
 Choose the right one for your RPI (3 , 4 or 5 and ignore the other one, unzip). paste it in your Overlays directory under:
 
