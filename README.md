@@ -18,7 +18,13 @@ Then you need to:
 
 Download the .dtbo File: https://files.waveshare.com/wiki/common/3.5HDMI_E_DTBO.zip
 
-Choose the right one for your RPI (3 , 4 or 5 and ignore the other one, unzip). paste it in your Overlays directory under: /boot/overlays on the SD card.
+Choose the right one for your RPI (3 , 4 or 5 and ignore the other one, unzip). paste it in your Overlays directory under:
+
+```
+/boot/overlays
+```
+
+on the SD card.
 
 
 
