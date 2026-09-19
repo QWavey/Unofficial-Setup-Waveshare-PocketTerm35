@@ -173,3 +173,24 @@ sudo nmcli connection modify eth0 connection.autoconnect-priority 10
 - `i2cdetect` showing `UU` at an address with no matching `/sys/bus/i2c/devices/` entry: means a kernel driver has bound and released the device inconsistently, or was a one-off scan artifact — not necessarily a real, present device.
 - `i2cdetect` on secondary/internal SoC I2C buses (e.g. `i2c-13`, `i2c-14` on this platform) showing every address ACK: this is floating-bus noise, not real devices — only trust the primary populated bus (`i2c-1` here, where the GT911 touch controller actually lives at `0x14`/`0x5d`).
 - No battery fuel-gauge IC is documented anywhere in Waveshare's PocketTerm35 Assembly Guide, Software Guide, or FAQ — the battery appears to be "dumb" (raw cell to power circuit, no I2C monitoring exposed to Linux). Don't expect a `BAT0` node or `power_supply` class device without adding your own gauge hardware.
+
+
+
+
+
+ON GNOME TO ENABLE MULTITOUCH:
+
+Write in a cmd:
+```
+sudo nano /etc/udev/rules.d/99-touchscreen.rules
+```
+
+paste this in:
+```
+SUBSYSTEM=="input", ATTRS{name}=="1-005d Goodix Capacitive TouchScreen", ENV{ID_INPUT_TOUCHSCREEN}="1", ENV{ID_INPUT_MOUSE}="0"
+```
+Then in a new cmd:
+```
+sudo udevadm control --reload-rules && sudo udevadm trigger
+```
+
