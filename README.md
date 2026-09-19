@@ -5,14 +5,12 @@ Link to GUIDE: https://docs.waveshare.com/PocketTerm35/Software-Guide
 
 
 After flashing the configs to the SD card from the RPI Imager, you need to open the config.txt file in the root directory of the TF card and add the following lines at the end of config.txt.
-
+´´
   dtparam=i2c_arm=on
-  
   dtoverlay=waveshare-35dpi-4b
-  
   dtoverlay=waveshare-35dpi-5b
-  
   dtoverlay=dwc2,dr_mode=host
+´´
 
 
 Then you need to:
