@@ -99,6 +99,8 @@ network:
             password: "YOUR_PASSWORD"
 ```
 
+Set `regulatory-domain` to the two-letter code for your country. `DE` is only the example value used here.
+
 > **Warning:** `netplan apply` restarts the network and can drop the current connection, including an SSH session. Run it from a local console, or be ready to reconnect.
 
 ```bash
