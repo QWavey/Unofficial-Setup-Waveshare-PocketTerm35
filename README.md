@@ -13,6 +13,8 @@ After flashing the configs to the SD card from the RPI Imager, you need to open 
   dtoverlay=dwc2,dr_mode=host
 ```
 
+Keep only the `dtoverlay=waveshare-35dpi-...` line that matches the `.dtbo` you copy in the next step (`4b` for Pi 4, `5b` for Pi 5). A line that points at an overlay not on the card makes the firmware report a failed overlay load on every boot.
+
 
 Then you need to:
 
@@ -151,14 +153,16 @@ Restarting NetworkManager after the renderer switch can leave a mix of netplan-g
 nmcli connection show
 # delete any obvious duplicate, e.g.:
 sudo nmcli connection delete "Wired connection 1"
-sudo nmcli connection up eth0
+sudo nmcli connection up netplan-eth0
 ```
 
 ### 2.6 Ensure eth0 autoconnects on cable plug-in
 
+netplan names this profile `netplan-eth0`, not `eth0`. `nmcli connection show` lists the exact name.
+
 ```bash
-sudo nmcli connection modify eth0 connection.autoconnect yes
-sudo nmcli connection modify eth0 connection.autoconnect-priority 10
+sudo nmcli connection modify netplan-eth0 connection.autoconnect yes
+sudo nmcli connection modify netplan-eth0 connection.autoconnect-priority 10
 ```
 
 ## End State
@@ -183,7 +187,7 @@ sudo nano /etc/udev/rules.d/99-touchscreen.rules
 
 Paste this in:
 ```
-SUBSYSTEM=="input", ATTRS{name}=="1-005d Goodix Capacitive TouchScreen", ENV{ID_INPUT_TOUCHSCREEN}="1", ENV{ID_INPUT_MOUSE}="0"
+SUBSYSTEM=="input", ATTRS{name}=="*Goodix Capacitive TouchScreen", ENV{ID_INPUT_TOUCHSCREEN}="1", ENV{ID_INPUT_MOUSE}="0"
 ```
 
 Then in a new terminal:
