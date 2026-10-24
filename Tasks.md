@@ -11,11 +11,11 @@
 Open issues checked: #1 only. Its line numbers predate the current README, so the references below use current lines.
 
 - [ ] #1 Overlay setup enables both Pi models with no per-model choice — README.md:10-16, 23 — FIX — open: the keep-one note at line 16 came in f5d3965. Pi 3 has no overlay line and the overlay names in the zip are not in the repo, so that part stays open. Load check and dwc2 rationale not added (additions, not defects).
-- [ ] #1 Setup relies on configs and an OS image the repo never defines — README.md:7, 37 — FIX — planned: name the OS image and add the uname -r check. Snippets-as-files part is SKIP (refactor).
-- [ ] #1 Purge step removes essential packages with no preview — README.md:63-64 — FIX — planned: quote the xfce4 glob and drop -y so the removal list is read first.
+- [x] #1 Setup relies on configs and an OS image the repo never defines — README.md:7, 37 — FIX — fixed in 99550f1 (names the OS image and kernel, adds the uname -r check). Snippets-as-files part is SKIP (refactor).
+- [x] #1 Purge step removes essential packages with no preview — README.md:63-64 — FIX — fixed in 9324b98 (glob quoted, -y dropped so the removal list is read first). Untested on a Pi, by design.
 - [x] #1 Multitouch udev rule matches one I2C address — README.md:181, 190 — FIX — fixed in f5d3965 (wildcard match, earlier pass). KDE test not done: no device here.
-- [ ] #1 netplan apply can drop the network mid-setup with no warning — README.md:102-107 — FIX — planned: add a warning before the apply.
-- [ ] #1 Netplan example hard-codes DE and an inline Wi-Fi password — README.md:94, 99 — FIX — planned: note that regulatory-domain must match the user's country. Root-only note on the Wi-Fi secret: SKIP, security hardening not wanted for pentesting gadgets (Kali handheld, treated as one).
+- [x] #1 netplan apply can drop the network mid-setup with no warning — README.md:102-104 — FIX — fixed in e21cb50 (warning before the apply; the apply itself is kept).
+- [x] #1 Netplan example hard-codes DE and an inline Wi-Fi password — README.md:94, 102, 99 — FIX — fixed in b00b5e0 (regulatory-domain note). Root-only note on the Wi-Fi secret: SKIP, security hardening not wanted for pentesting gadgets (judgment: the Kali handheld is treated as one).
 - [ ] #1 NetworkManager.conf step shows the end state, not the starting state — README.md:111-121 — SKIP — clarity only. The step is actionable as written (paste the target file). Showing the stock file needs the device to verify.
 - [ ] #1 Hardware claim cites guides the README does not link — README.md:179 — SKIP — not a step in the flow. The Assembly Guide and FAQ are not linked in the repo and cannot be checked offline.
 - [ ] #1 Two guides merged under inconsistent headings and fragments — README.md:1, 19, 21, 33, 35 — SKIP — formatting only. No step is wrong or unreachable.
