@@ -99,6 +99,8 @@ network:
             password: "YOUR_PASSWORD"
 ```
 
+> **Warning:** `netplan apply` restarts the network and can drop the current connection, including an SSH session. Run it from a local console, or be ready to reconnect.
+
 ```bash
 sudo netplan generate
 sudo netplan apply
