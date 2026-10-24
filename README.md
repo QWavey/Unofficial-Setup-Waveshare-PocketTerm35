@@ -4,7 +4,7 @@
 ## Link to GUIDE: https://docs.waveshare.com/PocketTerm35/Software-Guide
 
 
-After flashing the configs to the SD card from the RPI Imager, you need to open the config.txt file in the root directory of the TF card and add the following lines at the end of config.txt.
+After flashing the Kali Linux ARM64 image (the one the second guide below was written for, kernel `6.12.34+rpt-rpi-2712`) to the SD card with Raspberry Pi Imager, you need to open the config.txt file in the root directory of the TF card and add the following lines at the end of config.txt. After the first boot, check the kernel with `uname -r`.
 
 ```
   dtparam=i2c_arm=on
