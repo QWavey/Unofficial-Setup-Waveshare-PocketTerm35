@@ -57,11 +57,11 @@ sudo apt install -y kali-desktop-kde
 sudo update-alternatives --config x-session-manager
 # → select /usr/bin/startplasma-x11
 
-# Remove XFCE entirely (kali-desktop-xfce is marked "essential" in
-# this image purely because it defined the original task selection,
-# not a real system-critical package, safe to override)
-sudo apt purge -y --allow-remove-essential kali-desktop-xfce xfce4 xfce4-*
-sudo apt autoremove -y --purge
+# Remove XFCE entirely. kali-desktop-xfce is marked "essential" in this
+# image, so apt needs --allow-remove-essential. Read the removal list apt
+# prints before you confirm, and answer no if it includes anything you need.
+sudo apt purge --allow-remove-essential kali-desktop-xfce xfce4 'xfce4-*'
+sudo apt autoremove --purge
 ```
 
 **Display manager note:** this image ships `lightdm` active and `sddm` installed but disabled. The XFCE purge above removes `lightdm` as a dependent package. Enable `sddm` to get a working greeter again:
