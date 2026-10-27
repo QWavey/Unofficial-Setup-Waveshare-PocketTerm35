@@ -1,6 +1,18 @@
 # Setup-Waveshare-PocketTerm35
 
 
+## Quick start
+
+On a Raspberry Pi 4 or 5 running the Kali Linux ARM64 image, after the first boot:
+
+```bash
+sudo ./setup.sh
+```
+
+The script does the steps below in order. It asks before it removes XFCE and before it restarts the network. Options: `--yes`, `--reboot`, `--wifi`, `--skip-desktop`, `--skip-network`, `--boot DIR`. Run `./setup.sh --help` for the list. Every file it changes is backed up as `<file>.pocketterm-bak`.
+
+The steps are written out below, so you can follow them by hand if you prefer.
+
 ## Link to GUIDE: https://docs.waveshare.com/PocketTerm35/Software-Guide
 
 
