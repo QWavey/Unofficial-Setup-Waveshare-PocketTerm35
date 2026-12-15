@@ -1,4 +1,4 @@
-# Setup-Waveshare-PocketTerm35
+# (Unofficial) Setup-Waveshare-PocketTerm35
 
 
 ## Quick start
